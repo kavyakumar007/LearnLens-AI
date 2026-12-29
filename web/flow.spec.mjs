@@ -1,5 +1,27 @@
 import { test, expect } from "@playwright/test";
 test.use({ channel: "chrome" });
+test("sample works without an API and offline login offers recovery", async ({
+  page,
+}) => {
+  const origin = process.env.ORIGIN || "http://localhost:5173";
+  let requests = 0;
+  await page.route("**/api/v1/**", (route) => {
+    requests++;
+    return route.fulfill({ status: 503, body: "offline" });
+  });
+  await page.goto(origin + "/");
+  await page.getByText("Explore demo", { exact: true }).click();
+  await page.getByRole("button", { name: /PDF · Page 7/ }).click();
+  await expect(page.getByText("Page 7 · Deadlock conditions")).toBeVisible();
+  expect(requests).toBe(0);
+  await page.goto(origin + "/login");
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await page.getByText("Explore demo", { exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Interactive demo" }),
+  ).toBeVisible();
+  expect(requests).toBe(1);
+});
 test("private learning journey", async ({ page: p }) => {
   test.setTimeout(180000);
   let errors = [];

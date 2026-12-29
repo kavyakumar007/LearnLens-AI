@@ -91,12 +91,14 @@ For optional paid cloud generation obtain a project key from the [OpenAI platfor
 
 ## Tests and builds
 
-Activate the virtual environment or substitute its full Python path. Use a clean development setup. pytest creates temporary SQLite accounts and files. The default run substitutes the model functions. The live run needs running model servers and environment variables exported in the shell, because tests ignore .env.
+Activate the virtual environment or substitute its full Python path. Use a disposable database for the Chrome journeys. The public sample and offline recovery test can also run with just the Vite frontend. Use a clean development setup. pytest creates temporary SQLite accounts and files. The default run substitutes the model functions. The live run needs running model servers and environment variables exported in the shell, because tests ignore .env.
 
 ```sh
 python -m pytest server -q
-ruff check server
-ruff format --check server
+python evaluation/verify.py
+node --test supabase/enrollment.test.mjs
+ruff check server evaluation
+ruff format --check server evaluation
 npm --prefix web run lint
 npm --prefix web test
 npm --prefix web run build
@@ -110,7 +112,7 @@ $env:PDF = "$PWD/demo.pdf"
 .\.venv\Scripts\python.exe -m server.fixture demo.pdf
 .\.venv\Scripts\python.exe -m pytest server -q -s
 Set-Location web
-npx.cmd playwright test flow.spec.mjs
+npx.cmd playwright test flow.spec.mjs planner.spec.mjs --workers=1
 ```
 
 ## Docker and deployment

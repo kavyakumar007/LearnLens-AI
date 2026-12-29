@@ -1,6 +1,6 @@
 ![LearnLens AI · Ask about a lecture, check the source and practice what you found](docs/visuals/cover.svg)
 
-[Interactive sample](https://learnlens-ai-kappa.vercel.app/demo) · [Product case study](docs/CASE_STUDY.md) · [25-case report](evaluation/EXPANDED.md) · [Run locally](docs/SETUP.md)
+[Interactive sample](https://learnlens-ai-kappa.vercel.app/demo) · [Product case study](docs/CASE_STUDY.md) · [Evaluation](evaluation/RELEASE.md) · [Run locally](docs/SETUP.md)
 
 LearnLens turns course files into a study workspace. Ask a question, jump to the page or lecture timestamp behind the answer, then practice with a quiz or flashcards.
 
@@ -20,29 +20,29 @@ In this example, a student asks about deadlock. The answer cites page two of the
 
 ## How well did it work?
 
-[![25 simulated journeys. 20 direct hits, one correct excerpt and four misses. Median response time 14.92 seconds, maximum 25.12 seconds.](docs/visuals/outcomes.svg)](evaluation/EXPANDED.md)
+[![25 simulated accounts. 22 direct hits and three correct excerpts. Median 14.53 seconds, maximum 25.34 seconds.](docs/visuals/release.svg)](evaluation/RELEASE.md)
 
-The local test used **25 simulated accounts** with distinct files and questions. The questions started together. No human participants took part.
+**Can the tutor tell when a question has no answer in the notes?** Each synthetic account asked one question with an answer on page two, one unrelated question and one plausible question about a missing date or attribution. The local run used 25 separate sessions and workspaces. No human participants took part.
 
-- **20 answers** included the required content and cited the right page. One more case surfaced a relevant passage without claiming an answer.
-- **Four questions** about median, mean, density and diffusion went unanswered despite evidence in the source.
-- All 25 files processed. All 25 deliberately wrong quiz submissions scored zero. The API denied all 100 selected unauthorized requests.
+| What we checked | Final run |
+|---|---|
+| Required content and correct page citation | 22 of 25 direct answers passed |
+| Source shown when generation failed the check | 3 correctly labeled excerpts covering cache, mean and density |
+| On-topic questions missing evidence | 25 of 25 refused, up from 20 on the first challenge |
+| Same unrelated prompt repeated across accounts | 25 of 25 refused |
+| Cross-account reads and admin checks | 100 of 100 denied as expected |
 
-[Explore all 25 tasks](evaluation/EXPANDED.md) · [Inspect the raw data](evaluation/expanded.json) · [Review scoring rules](evaluation/README.md)
+These are regression checks on short, repeated examples. They do not establish general accuracy, user adoption or better grades. The plots show the first question per account only.
 
-## What the experiment changed
+[Compare both runs](evaluation/RELEASE.md) · [Read each response](evaluation/release.json) · [Original 25-case baseline](evaluation/EXPANDED.md) · [Review QA results](docs/FINAL_AUDIT.md)
 
-A small local model repeatedly failed to answer “Why use a cache?” even though the PDF gave the reason. A shorter-answer prompt didn’t fix it. The final design offers a relevant excerpt when the evidence check rejects a generated answer and the source matches the question terms.
+## The product decision
 
-| Same 10 simulated student workflows per run | Direct answers passing content and page checks | Correctly located excerpts | Unresolved |
-|---|---:|---:|---:|
-| Baseline | 9 | 0 | 1 |
-| Shorter prompt | 9 | 0 | 1 |
-| Excerpt fallback | 8 | 1 | 1 |
+A valid citation can still be a bad answer. Asked which textbook introduced inflation, the model returned a citation about chlorophyll. The words were in the document, yet they had nothing to do with the request.
 
-The cache case gained a path to the source. The median question failed in the final run. Overall coverage remained 9/10. A larger, independently graded set is needed before drawing conclusions about quality. All 40 selected access checks returned the expected denials in each run.
+The tutor now checks word order, numbers and negation within a sentence. It looks for relevant evidence before answering selected date and attribution questions. When it can only locate a related passage, the interface labels that passage and records a separate event. This gives students a way to inspect the original without counting the excerpt as an answer.
 
-[Read the decision and next experiment](docs/CASE_STUDY.md) · [Inspect individual answers](evaluation/final.json) · [Check test coverage](docs/FINAL_AUDIT.md)
+[Read the product case study](docs/CASE_STUDY.md) · [See the earlier prompt comparison](evaluation/README.md)
 
 ## How it works
 

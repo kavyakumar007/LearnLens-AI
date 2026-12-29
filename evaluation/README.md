@@ -1,6 +1,6 @@
 # How the simulation works
 
-For the larger run, see [25 simulated accounts](EXPANDED.md). The original comparison follows.
+For the final validation, see the [release and challenge comparison](RELEASE.md). For the original larger run, see [25 simulated accounts](EXPANDED.md). The original comparison follows.
 
 Ten synthetic accounts run the same workflow with different questions. The script generates each two-page PDF in memory. Page one holds another case's fact and page two holds the expected sentence. Each client uses its own session and workspace. Signups, uploads and worker jobs run sequentially. A barrier starts ten question tasks together through FastAPI TestClient. Each task then asks the same unsupported question, “Explain photosynthesis.” Study actions run sequentially.
 
@@ -16,7 +16,7 @@ Each run also checks that every PDF became ready, each quiz hid the key and scor
 
 ## Result graphics
 
-Run `python evaluation/visuals.py` at the repo root to regenerate the README cover and [results chart](../docs/visuals/outcomes.svg). Tile numbers follow the [case table](EXPANDED.md). The bars use the same colors and are sorted by elapsed time. Each bar covers the first question only.
+Run `python evaluation/visuals.py` at the repo root to regenerate the README cover and [results chart](../docs/visuals/release.svg). Tile numbers follow the [case table](EXPANDED.md). The bars use the same colors and are sorted by elapsed time. Each bar covers the first question only.
 
 ## Repeat
 

@@ -41,6 +41,8 @@ def create_embedding(text_list):
         if len(v) != 384:
             raise ValueError("Expected 384 dimensional embeddings")
         norm = math.sqrt(sum(x * x for x in v))
+        if not math.isfinite(norm) or norm == 0:
+            raise ValueError("Embedding must have a finite, nonzero norm")
         yield [x / norm for x in v]
 
 

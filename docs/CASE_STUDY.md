@@ -48,6 +48,14 @@ The two slowest responses also produced no direct answer. That makes wait time a
 
 [The larger run](../evaluation/EXPANDED.md) repeated the ten cases and introduced fifteen new ones. Twelve of the fifteen new questions passed. Mean, density and diffusion joined median as misses. Two questions explicitly asked for calculation methods. Test formula wording and paraphrases separately before changing retrieval or promoting a different model. The median response time of 14.92 seconds also warrants a queue indicator and a repeat test with staggered arrivals. The workload changed along with concurrency, so this comparison cannot isolate the cause of the delay.
 
+## Final review · Can the tutor decline a plausible question?
+
+The initial unrelated prompt was too easy. A second test asked about a missing year, scientist or textbook while keeping the right topic in the question. Five of 25 replies were misleading, including a real chlorophyll quote offered for an inflation question. Showing a citation alone could give students false confidence.
+
+The response checker now compares each claim against a single sentence, preserves content word order and checks numeric signs and negation. The tutor also checks for a matching attribution or date when those cues are present. The excerpt rule ignores generic question verbs while keeping topic terms. After the change, the same 25 on-topic negatives were refused. Direct answers passed on 22 of 25 supported cases, with three labeled excerpts. See the [comparison](../evaluation/RELEASE.md).
+
+These fixtures informed the changes, so the next decision requires unseen examples. Track the cost of false refusals as well as unsupported answers. The current English rules can reject a valid paraphrase. They cannot prove that a sentence actually answers a question.
+
 ## Next decisions
 
 1. **Trust.** Build a held-out set of 50 questions including paraphrases, distractors and unsupported prompts. Have two reviewers independently score factual support and citation location. Compare the current rule with semantic matching on identical inputs. Block wider testing on any cross-account disclosure. Reject a variant if it increases unsupported answers.

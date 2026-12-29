@@ -185,16 +185,12 @@ def chat(w: str, d: Ask, u=Depends(current)):
                     )
                     if not generated.strip():
                         raise ValueError()
-                    body = supported(generated, refs)
+                    body = supported(generated, refs, d.question)
                 if body == REFUSAL:
-                    from .evidence import terms
+                    from .evidence import related_match
 
-                    words = terms(query) - {"use", "used", "using", "uses"}
                     related = bool(
-                        show_related
-                        and words
-                        and refs
-                        and words <= terms(refs[0]["text"])
+                        show_related and refs and related_match(query, refs[0]["text"])
                     )
                     if related:
                         refs[:] = refs[:1]

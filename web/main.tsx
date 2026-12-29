@@ -166,7 +166,11 @@ function App() {
     try {
       U(await api("/me"));
     } catch (e: any) {
-      if (e.message === "Please sign in") U(null);
+      if (
+        e.message === "Please sign in" ||
+        e.message === "Pilot access required"
+      )
+        U(null);
       else fail(e);
     } finally {
       L(false);
@@ -238,8 +242,18 @@ function App() {
   if (config.offline)
     return (
       <div className="center">
-        The study session is offline.{" "}
-        <button onClick={() => location.reload()}>Try again</button>
+        <section className="box stack" role="status">
+          <Brand />
+          <h2>We can’t reach your workspace</h2>
+          <p>
+            Check your connection or try again during the scheduled study
+            session. You can still explore the sample lesson.
+          </p>
+          <button className="primary" onClick={() => location.reload()}>
+            Try again
+          </button>
+          <a href="/demo">Explore demo</a>
+        </section>
       </div>
     );
   if (loading)

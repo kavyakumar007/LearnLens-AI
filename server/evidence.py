@@ -14,14 +14,79 @@ def terms(text):
     }
 
 
+# A topic match alone cannot establish who originated something or when.
+ORIGIN = re.compile(
+    r"\b(discover|introduc|invent|coin|author|publish|document|develop|propos|establish|found|design|formulat|creat|writ)\w*\b",
+    re.I,
+)
+YEAR_REQUEST = re.compile(r"\b(?:what|which)\s+year\b", re.I)
+
+
+def answers_request(question, text):
+    if YEAR_REQUEST.search(question) and not re.search(r"\b\d{3,4}\b", text):
+        return False
+    origin = ORIGIN.search(question)
+    if origin and re.search(r"\b(who|when|which|what)\b", question, re.I):
+        root = origin.group(1).lower()
+        # Require the relation and subject in a single passage, even if the model
+        # returns a perfectly copied sentence from elsewhere in the document.
+        if not re.search(r"\b" + root + r"\w*\b", text, re.I):
+            return False
+        subject = {w for w in terms(question) if not w.startswith(root)}
+        if subject and not subject & terms(text):
+            return False
+    return True
+
+
 def relevant(question, refs):
     words = terms(question)
     if not words:
         return True
-    return any(words & terms(r["text"]) for r in refs)
+    return any(
+        words & terms(r["text"]) and answers_request(question, r["text"]) for r in refs
+    )
 
 
-def supported(body, refs):
+# Check one sentence at a time. Treat numbers with their sign, decimal and percent.
+NUMBER = re.compile(r"[+-]?\d+(?:[.,]\d+)*%?")
+NEGATION = re.compile(r"\b(?:no|never|not|without|cannot|neither|nor)\b|n['’]t\b", re.I)
+
+
+def aligns(claim, sentence):
+    def tokens(text):
+        return [w for w in re.findall(r"\w+", text.casefold()) if w not in STOP]
+
+    def numbers(text):
+        return NUMBER.findall(text.replace("−", "-"))
+
+    if bool(NEGATION.search(claim)) != bool(NEGATION.search(sentence)):
+        return False
+    if numbers(claim) and numbers(claim) != numbers(sentence):
+        return False
+    # An ordered subsequence prevents role reversals that pass a bag-of-words check.
+    source = iter(tokens(sentence))
+    return all(word in source for word in tokens(claim))
+
+
+def related_match(query, passage):
+    # Only this clearly labelled excerpt path permits looser question wording.
+    prompts = {
+        "use",
+        "used",
+        "using",
+        "uses",
+        "find",
+        "calculate",
+        "calculated",
+        "determine",
+        "do",
+        "get",
+    }
+    words = terms(query) - prompts
+    return bool(words and words <= terms(passage) and answers_request(query, passage))
+
+
+def supported(body, refs, question=""):
     """Require a retrievable passage for every nonempty claim. No free-form citation IDs."""
     if not refs or "INSUFFICIENT" in body.upper():
         return REFUSAL
@@ -31,11 +96,16 @@ def supported(body, refs):
         words = terms(sentence)
         if not words:
             continue
-        best = max(range(len(refs)), key=lambda i: len(words & terms(refs[i]["text"])))
-        evidence = refs[best]["text"]
-        if not words.issubset(terms(evidence)) or not set(
-            re.findall(r"\d+", sentence)
-        ).issubset(re.findall(r"\d+", evidence)):
+        best = next(
+            (
+                i
+                for i, ref in enumerate(refs)
+                for part in re.split(r"(?<=[.!?])\s+|\n+", ref["text"])
+                if aligns(sentence, part) and answers_request(question, part)
+            ),
+            None,
+        )
+        if best is None:
             return REFUSAL
         claim = f"{sentence} [{best + 1}]"
         if claim not in output:

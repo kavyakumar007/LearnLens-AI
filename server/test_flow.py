@@ -570,6 +570,74 @@ def test_organizer_requires_exact_hosted_id(monkeypatch):
     assert not auth.admin({"id": "other", "email": "visitor@example.com"})
 
 
+def test_claim_direction_polarity_and_numbers():
+    from .evidence import REFUSAL, supported
+
+    for claim, source in [
+        ("Lions chase deer.", "Deer chase lions."),
+        ("Profit is 5%.", "Profit is -5%."),
+        ("The sample is 1.2 grams.", "The sample is 1.20 grams."),
+        ("Ice melts.", "Ice does not melt. Wax melts."),
+        ("The rate increases.", "The rate never increases."),
+        ("Water is solid.", "Water is liquid. Iron is solid."),
+    ]:
+        assert supported(claim, [{"text": source}]) == REFUSAL
+        assert supported(claim, [{"text": source}, {"text": claim}]) == claim + " [2]"
+
+
+def test_excerpt_requires_subject_and_qualifiers():
+    from .evidence import related_match
+
+    assert related_match(
+        "How do I find velocity?", "Velocity equals displacement over time."
+    )
+    assert not related_match("How do I calculate revenue?", "A market has buyers.")
+    assert not related_match("How do I calculate?", "Calculate revenue.")
+    assert not related_match(
+        "Find the velocity of sound", "Velocity equals displacement over time."
+    )
+
+
+def test_topic_overlap_is_not_an_attribution():
+    from .evidence import REFUSAL, relevant, supported
+
+    question = "Who invented the amber engine?"
+    refs = [
+        {"text": "The amber engine burns steam."},
+        {"text": "Mira invented the amber engine in 1889."},
+    ]
+    assert not relevant(question, refs[:1])
+    assert relevant(question, refs)
+    assert supported(refs[0]["text"], refs, question) == REFUSAL
+    assert supported(refs[1]["text"], refs, question).endswith("[2]")
+    assert not relevant(
+        "In which year was the amber engine invented?",
+        [{"text": "Mira invented the amber engine."}],
+    )
+    assert not relevant(question, [{"text": "Mira invented the blue radio."}])
+    assert relevant("How does the amber engine work?", refs[:1])
+
+
+def test_bad_vectors_are_rejected(monkeypatch):
+    import pytest
+
+    from . import models
+
+    monkeypatch.setenv("EMBED_URL", "http://localhost:18552/v1/embeddings")
+    for value in [0, float("nan"), float("inf")]:
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"data": [{"embedding": [value] * 384}]}
+
+        monkeypatch.setattr(models.httpx, "post", lambda *args, **kwargs: Response())
+        with pytest.raises(ValueError, match="finite"):
+            list(models.create_embedding(["test"]))
+
+
 def test_repeated_answer_sentences():
     from .evidence import supported
 

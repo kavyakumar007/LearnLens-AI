@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 root = Path(__file__).resolve().parents[1]
 out = root / "docs" / "visuals"
 out.mkdir(exist_ok=True)
-rows = json.loads((root / "evaluation/expanded.json").read_text(encoding="utf8"))
+rows = json.loads((root / "evaluation/release.json").read_text(encoding="utf8"))
 ink, muted, violet, teal, coral = "#191939", "#545876", "#564ce1", "#007863", "#bf443a"
 
 
@@ -63,7 +63,7 @@ parts = [
     text(
         40,
         90,
-        "One question per account  /  Local models  /  Concurrent start",
+        "Source questions  /  Local models  /  Concurrent start",
         21,
         muted,
     ),
@@ -83,7 +83,7 @@ for i, r in enumerate(rows):
             text(x + 20, y + 27, r["case"], 18, "white", 700, "middle"),
         ]
     )
-for i, label in enumerate(["Direct hits", "Excerpt", "Misses"]):
+for i, label in enumerate(["Direct hits", "Excerpts", "Misses"]):
     y = 235 + 77 * i
     parts.extend(
         [
@@ -97,8 +97,9 @@ parts.extend(
         text(60, 531, "Colors match the timing chart.", 20, muted),
     ]
 )
-for tick in [0, 10, 20, 30]:
-    y = 486 - tick * 6.6
+scale = 198 / (10 * (int(max(times) // 10) + 1))
+for tick in range(0, int(max(times) // 10) * 10 + 11, 10):
+    y = 486 - tick * scale
     parts.extend(
         [
             rect(588, y, 432, 1, "#d9daed"),
@@ -107,7 +108,7 @@ for tick in [0, 10, 20, 30]:
     )
 for i, r in enumerate(sorted(rows, key=lambda r: r["seconds"])):
     x = 593 + i * 17
-    h = round(r["seconds"] * 6.6, 2)
+    h = round(r["seconds"] * scale, 2)
     parts.append(rect(x, round(486 - h, 2), 12, h, colors[outcome(r)], 5))
 parts.extend(
     [
@@ -123,7 +124,7 @@ parts.extend(
     ]
 )
 save(
-    "outcomes",
+    "release",
     618,
     "Answer outcomes and local response times for 25 simulated accounts",
     parts,

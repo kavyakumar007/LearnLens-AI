@@ -278,6 +278,14 @@ def run():
                 row["answer"] = body
                 saved = ok(c.get(root + "items"))[0]
                 refs = saved["refs"]
+                row["passages"] = [
+                    {
+                        "page": ref["loc"].get("page"),
+                        "own_file": ref["sid"] == sid,
+                        "text": ref["text"],
+                    }
+                    for ref in refs
+                ]
                 row["related_page_2"] = bool(
                     saved["payload"].get("related")
                     and refs
@@ -294,6 +302,17 @@ def run():
                 )
                 row["match"] = all(x in body.casefold() for x in cases[i][3])
                 row["refused_unknown"] = ask("Explain photosynthesis.") == REFUSAL
+                if os.getenv("CHECK_NEAR_MISSES") == "1":
+                    prompt = [
+                        "In what year was {topic} first documented?",
+                        "Which scientist discovered {topic}?",
+                        "Which textbook introduced {topic}?",
+                    ][i % 3]
+                    row["unsupported_question"] = prompt.format(
+                        topic=row["subject"].lower()
+                    )
+                    row["unsupported_response"] = ask(row["unsupported_question"])
+                    row["refused_related"] = row["unsupported_response"] == REFUSAL
             except Exception as exc:
                 row["error"] = type(exc).__name__
 

@@ -23,10 +23,27 @@ export async function api(
   }
   return r.json();
 }
-export const config =
-  location.pathname === "/join" || import.meta.env.VITE_SAMPLE
-    ? {}
-    : await api("/config").catch(() => ({ offline: true }));
+// Public pages and the invitation form work even while the laptop is asleep.
+const publicRoute = ["/", "/demo", "/terms", "/privacy", "/join"].includes(
+  location.pathname.replace(/\/+$/, "") || "/",
+);
+async function loadConfig() {
+  if (publicRoute || import.meta.env.VITE_SAMPLE) return {};
+  try {
+    const res = await send(base + "/config", {
+      credentials: "include",
+      headers: { "X-Lens": "1" },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return { offline: true };
+    const data = await res.json();
+    if (typeof data?.url !== "string") return { offline: true };
+    return data;
+  } catch {
+    return { offline: true };
+  }
+}
+export const config = await loadConfig();
 export const auth = config.url
   ? (await import("@supabase/supabase-js")).createClient(config.url, config.key)
       .auth

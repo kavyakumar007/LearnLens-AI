@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Brand } from "./client";
+import pilot from "./pilot.json";
 import {
   ArrowRight,
   Play,
@@ -171,6 +172,7 @@ function Sample() {
   );
 }
 export function Landing({ page }: any) {
+  const scheduled = Boolean(pilot.url && !import.meta.env.VITE_API_ORIGIN);
   if (page === "preview")
     return (
       <main className="marketing">
@@ -229,7 +231,7 @@ export function Landing({ page }: any) {
             "Features",
             "How it works",
             "Exam preparation",
-            "Pricing",
+            scheduled ? "Pilot access" : "Pricing",
             "FAQ",
           ].map((x, i) => (
             <a key={x} href={"/#s" + i}>
@@ -238,18 +240,22 @@ export function Landing({ page }: any) {
           ))}
         </div>
         <div className="row">
-          <a className="btn" href="/login">
-            Log in
+          <a className={scheduled ? "btn primary" : "btn"} href="/login">
+            {scheduled ? "Pilot login" : "Log in"}
           </a>
-          <a className="btn primary" href="/signup">
-            Get started free <ArrowRight />
-          </a>
+          {!scheduled && (
+            <a className="btn primary" href="/signup">
+              Get started free <ArrowRight />
+            </a>
+          )}
         </div>
       </div>
       {page === "demo" ? (
         <div className="hero demoIntro">
           <h1 className="demoTitle">Interactive demo</h1>
-          <p>Try a citation or a quiz with this sample lesson.</p>
+          <p>
+            This lesson uses fixed answers. Open a citation or try the quiz.
+          </p>
         </div>
       ) : (
         <div className="hero intro">
@@ -268,12 +274,22 @@ export function Landing({ page }: any) {
               timestamp, then practice with a quiz.
             </p>
             <div className="wrap">
-              <a className="btn primary" href="/signup">
-                Start learning free <ArrowRight />
-              </a>
-              <a className="btn secondary" href="/demo">
+              {!scheduled && (
+                <a className="btn primary" href="/signup">
+                  Start learning free <ArrowRight />
+                </a>
+              )}
+              <a
+                className={scheduled ? "btn primary" : "btn secondary"}
+                href="/demo"
+              >
                 <Play /> Explore demo
               </a>
+              {scheduled && (
+                <a className="btn secondary" href="#s3">
+                  How to join
+                </a>
+              )}
             </div>
             <div className="formats">
               <FileText /> PDF &amp; slides <Video /> Lectures <NotebookPen />{" "}
@@ -327,25 +343,40 @@ export function Landing({ page }: any) {
           recurring topics and schedule revision before exam day. Past questions
           are a guide, never a guarantee.
         </p>
-        <h2 id="s3">Pricing</h2>
-        <div className="grid">
-          {["Free · ₹0", "Student Pro · ₹149/month", "Group · ₹499/month"].map(
-            (x, i) => (
-              <article key={x}>
-                <h3>{x}</h3>
-                <p>
-                  {[3, 20, 50][i]} workspaces · {[10, 100, 300][i]} daily
-                  questions
-                </p>
-                {i ? (
-                  <small>Proposed · Coming soon</small>
-                ) : (
-                  <a href="/signup">Get started free</a>
-                )}
-              </article>
-            ),
-          )}
-        </div>
+        {scheduled ? (
+          <>
+            <h2 id="s3">Join a scheduled pilot</h2>
+            <p>
+              The sample is open to everyone. Private workspaces require an
+              invitation and organizer approval. Use the private link from your
+              organizer, then sign in during your scheduled session.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 id="s3">Pricing</h2>
+            <div className="grid">
+              {[
+                "Free · ₹0",
+                "Student Pro · ₹149/month",
+                "Group · ₹499/month",
+              ].map((x, i) => (
+                <article key={x}>
+                  <h3>{x}</h3>
+                  <p>
+                    {[3, 20, 50][i]} workspaces · {[10, 100, 300][i]} daily
+                    questions
+                  </p>
+                  {i ? (
+                    <small>Proposed · Coming soon</small>
+                  ) : (
+                    <a href="/signup">Get started free</a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </>
+        )}
         <h2 id="s4">Frequently asked questions</h2>
         {[
           [
@@ -366,8 +397,8 @@ export function Landing({ page }: any) {
             <p>{y}</p>
           </details>
         ))}
-        <a className="btn primary" href="/signup">
-          Start learning free <ArrowRight />
+        <a className="btn primary" href={scheduled ? "/login" : "/signup"}>
+          {scheduled ? "Pilot login" : "Start learning free"} <ArrowRight />
         </a>
         <footer className="row">
           <Brand />

@@ -1,0 +1,16 @@
+create table learnlens.tunnel (id boolean primary key check (id), origin text, expires timestamptz, verifier text not null);
+alter table learnlens.tunnel enable row level security;
+revoke all on learnlens.tunnel from public, anon, authenticated, lens_runtime;
+insert into learnlens.tunnel(id,verifier) values(true,'WRITER_DIGEST');
+create function public.pilot_route() returns text language sql stable security definer set search_path='' as $$
+select origin from learnlens.tunnel where expires > now()
+$$;
+create function public.renew_pilot(writer text, endpoint text) returns boolean language plpgsql security definer set search_path='' as $$
+begin
+ if endpoint is not null and endpoint !~ '^https://[a-z0-9-]{1,63}[.]trycloudflare[.]com$' then return false; end if;
+ update learnlens.tunnel set origin=endpoint,expires=now()+interval '75 seconds'
+ where verifier=encode(sha256(convert_to(writer,'UTF8')),'hex');
+ return found;
+end $$;
+revoke all on function public.pilot_route(), public.renew_pilot(text,text) from public, authenticated;
+grant execute on function public.pilot_route(), public.renew_pilot(text,text) to anon;

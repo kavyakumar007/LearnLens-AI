@@ -1,0 +1,33 @@
+# Apply alongside compose.yaml on the API host. The web client is built by Vercel.
+services:
+  web:
+    profiles: ["local-ui"]
+  api:
+    environment:
+      PRODUCTION: "1"
+      SUPABASE_URL: ${SUPABASE_URL:?Set project URL}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?Set public auth key}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set exact HTTPS Vercel custom origin}
+      PILOT_EMAILS: ${PILOT_EMAILS:?List approved students}
+    depends_on:
+      ollama: {condition: service_started}
+  worker:
+    mem_limit: 4g
+    pids_limit: 256
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set API hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - gateway_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  certs:
+  gateway_config:

@@ -1,0 +1,31 @@
+# Deployment and student pilot
+
+## Local to hosted
+
+Use synthetic material first. Follow the [local setup guide](SETUP.md). For Docker on a VPS, install Docker with Compose, copy only the reviewed new application source, set .env, build and initialize as documented. Keep PostgreSQL and Ollama off public ports. Mount persistent DB, data and models volumes. Terminate HTTPS at a reverse proxy forwarding to 127.0.0.1:8080. Preserve Range, cookies and X-Lens, disable response buffering for chat, set explicit upload and idle limits, forward only trusted client addresses. Test long video and short PDF uploads. Configure PRODUCTION=1 and verified Supabase Auth before exposing the application. Never publish the development login. Rework Compose's privileged bootstrap database role for a least-privilege runtime. Use a patch-tested image digest for each service.
+
+## Vercel plus containers
+
+Set VITE_API_ORIGIN to the HTTPS API origin without a trailing slash and FRONTEND_ORIGIN to the exact browser origin. Use sibling HTTPS domains for SameSite cookies. The following option uses managed storage. All hosted profiles need an allowlisted address in PILOT_EMAILS.
+
+1. Create a dedicated empty Supabase project only when approved. Enable vector and configure password auth, email confirmation, site URL, /dashboard and /reset-password redirects. If using Google, configure its OAuth client and callback in Supabase, then set GOOGLE_AUTH=1. Project API settings provide the URL and public anonymous key. Configure ADMIN_IDS with verified auth UUIDs. Document support ownership and delivery of email before inviting users.
+2. Use a dedicated database or isolated schema. The application creates generic table names. Configure a TLS PostgreSQL connection for server processes with the table owner. Run python -m server.db once per new environment and verify browser roles cannot query any tables. Validate RLS on every relation. See [Supabase row security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+3. Create a private bucket, set STORAGE_BUCKET and STORAGE_SERVICE_KEY on API and worker only. Verify an anonymous request fails, authenticated requests support byte ranges, and removal also removes storage objects. See [private file access](https://supabase.com/docs/guides/storage/serving/downloads). Without a bucket both processes need the same persistent filesystem.
+4. Deploy the root Dockerfile twice, once with its API command and once with python -m server.worker. Configure long-running worker capacity, a persistent model cache and trusted private network access to the embedding and model servers. Keep model dimensions and versions aligned. Use /api/v1/ready for API readiness and monitor queue age, failed jobs and worker restarts separately.
+5. Set Vercel root to web. Set VITE_API_ORIGIN in Vercel and FRONTEND_ORIGIN in the API. Use sibling HTTPS domains under the same registered domain and build with the checked-in Vercel configuration. The browser sends credentialed API and upload requests directly to the API. Verify CORS, cookie behavior and range requests before inviting anyone.
+6. Take an encrypted DB backup and versioned storage snapshot together, record the model configuration, restore into staging and re-test citations. Deploy the same tested commit for API and worker. For rollback stop writes, restore the last compatible image, database and objects together. Do not run destructive reset commands against hosted data.
+
+## Costs and capacity
+
+Start development on the requested i5 and 16 GB RAM with a single worker and small quantized model. Measure CPU utilization and peak memory with long files before setting concurrency. The laptop test does not establish multi-user capacity. Model downloads require disk. Paid drivers include always-on worker and DB memory, OCR/transcription CPU minutes, storage, egress, email and per-token generation. Estimate monthly model cost as input and output tokens times their separate provider rates plus fixed hosting and storage. Free tiers may sleep, throttle, cap transfers or omit backups. No projected margin is established. Scale by measuring queue delays first, then increase isolated workers and review database pools and filtered retrieval recall.
+
+## Preflight for 20–50 students
+
+- [ ] Assign a responsible operator, support contact, incident channel and rollback owner. Review institutional permissions, academic integrity, retention policy, consent, accessibility, draft terms and privacy with qualified reviewers.
+- [ ] Verify auth verification, recovery, Google if enabled, identity deletion, expiration, session revocation, admin allowlist and invitation expiry. Local mode lacks email verification. Use only controlled accounts locally.
+- [ ] Verify cross-tenant denial against PostgreSQL, private storage, expired grants, direct object URLs, changed email addresses, cached responses and in-flight deletion. Validate database roles with the actual hosted configuration.
+- [ ] Enforce proxy body limits before parsing. Sandbox decoders and OCR, limit CPU, memory, temporary disk and execution time. Add malware screening, stronger format checks, distributed abuse controls and orphan cleanup. Review model prompt injection and data transfer consent.
+- [ ] Review mixed Hindi/English retrieval, long lecture accuracy, OCR failures, distractors and unanswerable questions with instructors. Check citations against actual pages and seek points. Verify no model responses or private paths enter third-party analytics.
+- [ ] Instrument job age, provider errors, usage costs and storage. Test multiple simultaneous sessions, slow connections, small screens and keyboard-only navigation. Complete a restore drill.
+- [ ] Invite five consenting students to a supervised session. Fix access, grounding and onboarding blockers before expanding to 20 and then 50. Review feedback twice weekly. Stop enrollment on private-data leakage or unrecoverable loss.
+- [ ] Compare activation, evidence opens, successful sessions and retention against the pilot baseline. Conduct exit interviews and delete test data under the agreed retention schedule. No public launch or billing until explicitly approved.

@@ -1,0 +1,222 @@
+[
+  {
+    "case": 1,
+    "subject": "Deadlock",
+    "question": "What is deadlock?",
+    "expected": "Deadlock occurs when processes wait indefinitely for resources held by each other.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 5.88,
+    "answer": "Deadlock occurs when processes wait indefinitely for resources held by each other. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 2,
+    "subject": "Evaporation",
+    "question": "What does evaporation change liquid water into?",
+    "expected": "Evaporation changes liquid water into water vapor at the surface.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 4.49,
+    "answer": "Evaporation changes liquid water into water vapor at the surface. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 3,
+    "subject": "Opportunity cost",
+    "question": "Define opportunity cost.",
+    "expected": "Opportunity cost is the value of the next best alternative forgone.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 6.56,
+    "answer": "Opportunity cost is the value of the next best alternative forgone. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 4,
+    "subject": "Median",
+    "question": "How do I find the median for an odd count?",
+    "expected": "The median is the middle value of an ordered list with an odd count.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 11.95,
+    "answer": "I couldn't find sufficient information in your selected study materials. Try another source or use General AI.",
+    "related_page_2": false,
+    "page_2": false,
+    "match": false,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 5,
+    "subject": "Cache",
+    "question": "Why use a cache?",
+    "expected": "A cache stores frequently requested data to reduce access time.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 10.59,
+    "answer": "I couldn\u2019t verify an answer. Check this related passage in your source.",
+    "related_page_2": true,
+    "page_2": false,
+    "match": false,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 6,
+    "subject": "Inertia",
+    "question": "What is inertia?",
+    "expected": "Inertia is the tendency of matter to resist changes in motion.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 7.61,
+    "answer": "Inertia is the tendency of matter to resist changes in motion. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 7,
+    "subject": "Metaphor",
+    "question": "What does a metaphor do?",
+    "expected": "A metaphor describes one thing as another to suggest a resemblance.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 3.94,
+    "answer": "A metaphor describes one thing as another to suggest a resemblance. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 8,
+    "subject": "Break-even",
+    "question": "When does a business break even?",
+    "expected": "At the break-even point total revenue equals total costs.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 8.11,
+    "answer": "At the break-even point, total revenue equals total costs. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 9,
+    "subject": "Primary key",
+    "question": "Which field distinguishes records in a table?",
+    "expected": "A primary key uniquely identifies each row in a database table.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 8.91,
+    "answer": "A primary key uniquely identifies each row in a database table. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  },
+  {
+    "case": 10,
+    "subject": "Queue",
+    "question": "How does a queue remove items?",
+    "expected": "A queue removes items in the same order they were added.",
+    "ready": true,
+    "denials": [
+      404,
+      404,
+      404,
+      403
+    ],
+    "seconds": 4.49,
+    "answer": "A queue removes items in the same order they were added. [1]",
+    "related_page_2": false,
+    "page_2": true,
+    "match": true,
+    "refused_unknown": true,
+    "grading": true,
+    "blocks": 3,
+    "review": true
+  }
+]

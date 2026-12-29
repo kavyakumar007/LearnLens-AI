@@ -4,6 +4,8 @@
 
 One local run, 25 distinct synthetic sessions, 25 private workspaces and 25 different two-page PDFs. The first ten cases repeat the smaller experiment. Each client used a separate documentation-only IP address in FastAPI TestClient. This leaves rate limits enabled and does not measure a shared campus network. No browser users or public servers participated in this run.
 
+![20 direct hits, one matching excerpt and four missed answers across 25 synthetic accounts](../docs/visuals/outcomes.svg)
+
 | Check | Observed |
 |---|---|
 | Direct answer with required fragments and correct citations | 20/25 (80%) |

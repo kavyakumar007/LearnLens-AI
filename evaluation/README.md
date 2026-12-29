@@ -14,6 +14,10 @@ A direct hit requires the [case's required substrings](cohort.py) and at least o
 
 Each run also checks that every PDF became ready, each quiz hid the key and scored an intentionally wrong response zero, a Good card review set a future due time, and each plan contained three blocks. Each student attempts three reads belonging to the next account and one admin request. All 40 checks per run returned the expected denials. More routes and hosted access policies still need separate testing.
 
+## Result graphics
+
+Run `python evaluation/visuals.py` at the repo root to regenerate the README cover and [results chart](../docs/visuals/outcomes.svg). Tile numbers follow the [case table](EXPANDED.md). The bars use the same colors and are sorted by elapsed time. Each bar covers the first question only.
+
 ## Repeat
 
 From the project root run `python evaluation/verify.py` to validate the saved aggregates using the standard library. To regenerate, install the [Python dependencies](../docs/SETUP.md) and start two llama.cpp servers in separate terminals. Supply your own Qwen2.5-0.5B-Instruct Q4_K_M and BGE-small-en-v1.5 F16 GGUF files respectively.

@@ -79,7 +79,7 @@ a.primary {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  padding: 46px 0 59px;
+  padding: 64px 0 76px;
   text-align: left;
 }
 .intro .lead {
@@ -87,10 +87,10 @@ a.primary {
   z-index: 1;
 }
 .intro h1 {
-  font-size: clamp(42px, 4.85vw, 69px);
-  line-height: 1.045;
+  font-size: clamp(42px, 4.6vw, 65px);
+  line-height: 1.12;
   font-weight: 780;
-  letter-spacing: -0.067em;
+  letter-spacing: -0.049em;
   margin: 21px 0 24px;
 }
 .intro em {
@@ -111,8 +111,8 @@ a.primary {
 }
 .intro p {
   margin: 0 0 28px;
-  max-width: 500px;
-  font-size: 17px;
+  max-width: 44ch;
+  font-size: 1.125rem;
   line-height: 1.65;
 }
 .intro .wrap {
@@ -131,8 +131,8 @@ a.primary {
   font-weight: 650;
 }
 .illustration {
-  width: 106%;
-  margin-left: -3%;
+  width: 100%;
+  margin: auto;
   display: block;
 }
 .formats {
@@ -140,7 +140,7 @@ a.primary {
   align-items: center;
   color: var(--muted);
   gap: 7px;
-  font-size: 12px;
+  font-size: 0.84375rem;
   margin-top: 28px;
   font-weight: 530;
 }
@@ -222,10 +222,10 @@ nav button[title="New workspace"] {
   margin-top: 12px;
   max-width: 1200px;
   padding: 0 4% 54px;
-  gap: 15px;
+  gap: 22px;
 }
 .focus {
-  padding: 28px 36px;
+  padding: 36px 40px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -260,9 +260,7 @@ nav button[title="New workspace"] {
 }
 .focus p {
   color: #f0eefe;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  max-width: 50ch;
 }
 .focus button {
   background: #c5fbd9;
@@ -302,7 +300,7 @@ nav button[title="New workspace"] {
   padding-top: 10px;
 }
 .course .row button {
-  font-size: 12px;
+  font-size: 0.84375rem;
 }
 .shell .grid {
   margin: 0 0 14px;
@@ -323,7 +321,7 @@ nav button[title="New workspace"] {
   display: none;
 }
 .room > header select {
-  font-size: 12px;
+  font-size: 0.84375rem;
   padding: 8px;
 }
 .room .panels {
@@ -338,16 +336,16 @@ nav button[title="New workspace"] {
   box-shadow: var(--border-shadow);
 }
 .room aside {
-  padding: 22px 16px;
-  gap: 13px;
+  padding: 24px 18px;
+  gap: 16px;
   width: 260px;
 }
 .room aside:first-child {
   width: 274px;
 }
 .room h3 {
-  font-size: 16px;
-  letter-spacing: -0.035em;
+  font-size: 1.125rem;
+  letter-spacing: -0.022em;
 }
 .room aside h3:not(:first-child) {
   margin-top: 14px;
@@ -355,7 +353,7 @@ nav button[title="New workspace"] {
   border-top: 1px solid var(--line);
 }
 .room aside button {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .room aside .drop {
   background: var(--wash);
@@ -366,8 +364,8 @@ nav button[title="New workspace"] {
 }
 .room .chat header {
   padding: 0 15px;
-  height: 56px;
-  gap: 6px;
+  min-height: 62px;
+  gap: 10px;
 }
 .chat header button:first-child {
   background: var(--wash);
@@ -375,10 +373,10 @@ nav button[title="New workspace"] {
   flex: none;
 }
 .chat header a {
-  font-size: 12px;
+  font-size: 0.84375rem;
 }
 .chat .scroll {
-  padding: 22px;
+  padding: clamp(22px, 2.5vw, 42px);
 }
 .mini {
   width: 164px;
@@ -395,7 +393,7 @@ nav button[title="New workspace"] {
   padding: 12px;
 }
 .reading {
-  width: min(100%, 750px);
+  width: min(100%, 66ch);
   overflow-wrap: anywhere;
 }
 .reading .bubble {
@@ -404,7 +402,7 @@ nav button[title="New workspace"] {
   border-radius: 17px 17px 3px 17px;
 }
 .reading h4 {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .reading h4 svg {
   border-radius: 10px;
@@ -414,7 +412,7 @@ nav button[title="New workspace"] {
   padding: 7px;
 }
 .chip {
-  font-size: 12px;
+  font-size: 0.84375rem;
   max-width: 100%;
 }
 .compose {
@@ -508,7 +506,7 @@ dialog .close {
     gap: 14px;
   }
   .links a {
-    font-size: 12px;
+    font-size: 0.84375rem;
   }
 }
 @media (max-width: 900px) {
@@ -535,7 +533,7 @@ dialog .close {
     font-size: 15px;
   }
   .formats {
-    font-size: 11px;
+    font-size: 0.8125rem;
   }
   .formats svg:not(:first-child) {
     margin-left: 4px;
@@ -545,7 +543,7 @@ dialog .close {
   }
   .intro .btn {
     padding: 10px;
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .compact nav {
     background: var(--paper);
@@ -570,7 +568,7 @@ dialog .close {
     justify-content: center;
   }
   .intro .btn {
-    font-size: 13px;
+    font-size: 0.875rem;
     padding: 11px 13px;
   }
   .illustration {
@@ -588,7 +586,7 @@ dialog .close {
     width: 30px;
   }
   .top .btn {
-    font-size: 12px;
+    font-size: 0.84375rem;
     white-space: nowrap;
   }
   .focus {
@@ -602,7 +600,7 @@ dialog .close {
     max-width: 73%;
   }
   .focus small {
-    font-size: 10px;
+    font-size: 0.8125rem;
   }
   .shell h1 {
     font-size: 23px;
@@ -612,7 +610,7 @@ dialog .close {
   }
   .shell .primary {
     padding: 9px 12px;
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .chat .scroll {
     padding: 15px;
@@ -623,17 +621,17 @@ dialog .close {
   }
   .room .chat header a {
     max-width: 62px;
-    font-size: 10px;
+    font-size: 0.8125rem;
   }
   .room .chat header button {
-    font-size: 12px;
+    font-size: 0.84375rem;
     padding: 8px;
   }
   .compose .row {
     flex-wrap: nowrap;
   }
   .compose label {
-    font-size: 12px;
+    font-size: 0.84375rem;
   }
   .welcome h2 {
     font-size: 22px;
@@ -655,7 +653,7 @@ dialog .close {
     padding: 7px;
   }
   .room > header .grow {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .roomLogo img {
     width: 26px;
@@ -684,7 +682,7 @@ dialog .close {
     font-size: 15px;
   }
   .intro .btn {
-    font-size: 12px;
+    font-size: 0.84375rem;
     padding: 10px;
   }
   .room > header select {
@@ -708,7 +706,7 @@ dialog .close {
     width: 92px;
   }
   .welcome {
-    gap: 6px;
+    gap: 12px;
     margin: 0 auto;
   }
   .welcome .suggest {
@@ -729,9 +727,416 @@ dialog .close {
     max-width: 58%;
   }
   .chat .row small {
-    font-size: 12px;
+    font-size: 0.84375rem;
   }
   .room .row.file button:first-of-type {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Keep controls compact without shrinking the reading area. */
+button,
+.btn {
+  line-height: 1.45;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  flex: none;
+}
+input[type="radio"] {
+  display: inline;
+  width: 16px;
+}
+h3,
+h4 {
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+.center .box {
+  padding: clamp(22px, 5vw, 42px);
+  gap: 22px;
+}
+.center label,
+.chat form label {
+  font-weight: 550;
+}
+.chat
+  form
+  label
+  :is(select, textarea, input:not([type="checkbox"], [type="radio"])) {
+  margin-top: 7px;
+  font-weight: 400;
+}
+.box p + p,
+.box h3 + p {
+  margin-top: 0.6em;
+}
+.shell .course .row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat .scroll > .stack {
+  gap: 26px;
+}
+.chat .scroll > .stack > form {
+  margin: 0 auto;
+  width: min(100%, 540px);
+}
+.room .box {
+  padding: clamp(18px, 2vw, 28px);
+}
+.room .box .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.room .chat header {
+  height: auto;
+  padding-block: 9px;
+}
+.threadName {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+.exportLink {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 550;
+}
+.chat header .exportLink {
+  flex: none;
+  padding: 10px;
+}
+.chat {
+  container-type: inline-size;
+}
+@container (max-width: 545px) {
+  .chat header .exportLink span {
+    display: none;
+  }
+  .chat header button {
+    padding: 9px;
+  }
+  .chat header .threadName {
+    padding-inline: 3px;
+  }
+  .chat header {
+    gap: 4px;
+  }
+}
+.reading article + article {
+  margin-top: 32px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.reading .bubble {
+  margin: 6px 0 22px auto;
+  padding: 13px 18px;
+}
+.reading h4 {
+  margin: 0 0 10px;
+}
+.reading p {
+  margin: 0 0 1em;
+}
+.reading :is(ol, ul) {
+  padding-left: 1.5em;
+}
+.reading li + li {
+  margin-top: 0.6em;
+}
+.reading blockquote {
+  margin: 10px 0 22px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  padding: 14px 18px;
+}
+.reading :is(table, .katex-display) {
+  display: block;
+  overflow-x: auto;
+}
+.references {
+  margin-top: 22px;
+}
+.references > small {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.references summary {
+  color: var(--muted);
+  font-size: 0.875rem;
+  width: fit-content;
+  padding: 10px 2px;
+}
+.references summary:hover {
+  color: var(--accent);
+}
+.chip {
+  padding: 8px 11px;
+  gap: 8px;
+}
+.sourceNumber {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  font-weight: 650;
+}
+.answerActions {
+  margin-top: 10px;
+  color: var(--muted);
+  gap: 4px;
+}
+.answerActions button {
+  padding: 11px;
+}
+.compose {
+  padding: 10px 15px 12px;
+}
+.compose textarea {
+  padding: 7px 3px;
+  max-height: 24dvh;
+}
+.compose label {
+  cursor: pointer;
+}
+.room .file button {
+  padding: 7px 4px;
+}
+.room .file + small {
+  padding-left: 30px;
+}
+.room .file {
+  gap: 5px;
+}
+.sample section:nth-child(2) {
+  padding: clamp(20px, 2.7vw, 40px);
+}
+.sample .bubble {
+  margin-bottom: 28px;
+}
+.conditions {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 24px 0;
+}
+.conditions li {
+  position: relative;
+  padding-left: 44px;
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.conditions b {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+.conditions li::before,
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--wash);
+  color: var(--accent);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  flex: none;
+}
+.conditions li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 500;
+}
+.below {
+  gap: 24px;
+  padding: 80px 0;
+}
+.below > p,
+.below details p {
+  max-width: 66ch;
+}
+.below h2 {
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+.below article small,
+.below article a {
+  display: block;
+  margin-top: 16px;
+}
+.demoIntro {
+  padding: 44px 16px 40px;
+}
+.demoIntro .demoTitle {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.demoIntro p {
+  margin: 14px auto 0;
+}
+@media (min-width: 901px) {
+  .links a {
+    font-size: 0.875rem;
+  }
+  .chat .scroll {
+    padding-inline: clamp(24px, 2.4vw, 40px);
+  }
+  .room .compose {
+    width: min(calc(100% - 44px), 740px);
+  }
+}
+@media (max-width: 900px) {
+  .preview .sample section:last-child {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .preview .sample section:last-child button {
+    width: auto;
+    margin: 0;
+  }
+  .sample section:last-child h4 {
+    width: 100%;
+  }
+  .sample section:nth-child(2) {
+    border: none;
+  }
+}
+@media (max-width: 740px) {
+  .top .row {
+    flex-wrap: nowrap;
+  }
+  .intro p {
+    font-size: 1rem;
+  }
+  .intro .wrap {
+    gap: 12px;
+  }
+  .intro .btn {
+    padding: 12px;
+  }
+  .intro .formats {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .below {
+    gap: 18px;
+    padding: 44px 0;
+  }
+  .below .grid {
+    gap: 16px;
+  }
+  .focus > div {
+    max-width: 76%;
+  }
+  .focus img {
+    width: 33%;
+  }
+  .chat .scroll {
+    padding: 21px 16px;
+  }
+  .room .chat header {
+    padding: 9px;
+    min-height: 58px;
+  }
+  .room .chat header button {
+    font-size: 0.875rem;
+  }
+  .room .chat header .exportLink {
+    padding: 9px;
+  }
+  .reading .bubble {
+    font-size: 0.9375rem;
+    margin-bottom: 24px;
+  }
+  .room .compose {
+    margin-top: 4px;
+    padding: 9px 11px;
+  }
+  .room .compose .row {
+    gap: 6px;
+  }
+  .room .compose label {
+    white-space: nowrap;
+  }
+  .room .compose small {
+    font-size: 0.8125rem;
+  }
+  .preview header {
+    justify-content: space-between;
+    padding: 0 14px;
+    font-size: 0.875rem;
+  }
+  .preview header small {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+  .room .chat .box .row span {
+    max-width: 100%;
+  }
+  .formats svg {
+    flex: none;
+  }
+}
+@media (max-width: 400px) {
+  .top .brand {
+    gap: 4px;
+    font-size: 1rem;
+  }
+  .top .brand b {
+    margin-left: 0;
+  }
+  .top .btn {
+    font-size: 0.8125rem;
+    padding: 9px 7px;
+  }
+  .top .brand img {
+    width: 25px;
+  }
+  .intro .wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .intro .btn {
+    justify-content: center;
+  }
+  .focus img {
+    display: none;
+  }
+  .focus > div {
+    max-width: 100%;
+  }
+  .preview header small {
+    background: none;
+    padding: 0;
+    text-align: right;
   }
 }

@@ -25,6 +25,12 @@
 
 The live local browser run used a synthetic PDF, a short spoken MP4, a local Whisper model, local embedding and chat servers, and buffered responses. The [simulation](../evaluation/) provides complementary API measurements. Browser timings are test durations. They do not measure human task completion.
 
+## Readability update
+
+The refreshed chat groups citations by answer and keeps additional retrieval matches in a disclosure. A Chrome test caught a previous PDF page briefly appearing under a new page label. The viewer now hides the old page immediately on navigation. The test verifies that both pages contain rendered text and differ.
+
+The updated frontend passed six unit tests, formatting, TypeScript and a production build with the existing size warnings. Chrome passed both the private learning journey and the planner scenario. The chat checks cover horizontal overflow at 320, 390, 768, 920 and 1280 pixels. This update reuses the original AI evaluation data.
+
 ## Before inviting a student
 
 Use the [setup guide](SETUP.md) and [deployment checklist](DEPLOYMENT.md). Configure verified identity, a restricted pilot allowlist, private storage, least-privilege database access, HTTPS and model endpoints. The optional enrollment code requires your own configuration and review. Never expose local signup. Recheck isolation, removal of derived data, backup retention, session expiry, offline behavior and shared-network throttling on the exact deployed version. Verify Docker startup separately. Full accessibility, real-device coverage, long lectures, model safety and learning outcomes are open.

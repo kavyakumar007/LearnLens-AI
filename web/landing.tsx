@@ -59,24 +59,21 @@ function Sample() {
           </h4>
           {!mode ? (
             <>
-              <p>
-                All four conditions must hold at the same time for a deadlock to
-                occur.
-              </p>
-              <ol>
+              <p>Deadlock requires all four conditions at once.</p>
+              <ol className="conditions">
                 <li>
-                  <b>Mutual exclusion</b> · Only one process can use a resource
-                  at a time.
+                  <b>Mutual exclusion</b> Only one process can use a resource at
+                  a time.
                 </li>
                 <li>
-                  <b>Hold and wait</b> · A process keeps one resource while
+                  <b>Hold and wait</b> A process keeps one resource while
                   waiting for another.
                 </li>
                 <li>
-                  <b>No preemption</b> · Resources must be released voluntarily.
+                  <b>No preemption</b> Resources must be released voluntarily.
                 </li>
                 <li>
-                  <b>Circular wait</b> · Each process waits for the next in a
+                  <b>Circular wait</b> Each process waits for the next in a
                   cycle.
                 </li>
               </ol>
@@ -250,9 +247,9 @@ export function Landing({ page }: any) {
         </div>
       </div>
       {page === "demo" ? (
-        <div className="hero">
-          <h2>Interactive demo</h2>
-          <p>Fictional material · Try a citation or a study tool.</p>
+        <div className="hero demoIntro">
+          <h1 className="demoTitle">Interactive demo</h1>
+          <p>Try a citation or a quiz with this sample lesson.</p>
         </div>
       ) : (
         <div className="hero intro">
@@ -267,8 +264,8 @@ export function Landing({ page }: any) {
               <em>Start learning.</em>
             </h1>
             <p>
-              Turn lectures, notes and past papers into answers you can check,
-              quizzes you can practice and a revision plan that fits your week.
+              Ask about your notes or lectures. Check the exact page or
+              timestamp, then practice with a quiz.
             </p>
             <div className="wrap">
               <a className="btn primary" href="/signup">
@@ -319,10 +316,11 @@ export function Landing({ page }: any) {
           })}
         </div>
         <h2 id="s1">How it works</h2>
-        <p>
-          1. Create a subject workspace.　 2. Add files and wait for Ready.　 3.
-          Ask a question and inspect its evidence.
-        </p>
+        <ol className="steps grid">
+          <li>Create a workspace for your course.</li>
+          <li>Add your files and wait for Ready.</li>
+          <li>Ask a question and check the source.</li>
+        </ol>
         <h2 id="s2">Prepare for your exam</h2>
         <p>
           Compare your syllabus against your notes and previous papers. Find

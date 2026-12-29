@@ -4,6 +4,7 @@ import { Join, Approvals } from "./enrollment";
 import { createRoot } from "react-dom/client";
 import { api, base, config, auth, go, Brand, Login } from "./client";
 import {
+  Download,
   BookOpen,
   Plus,
   UploadCloud,
@@ -126,10 +127,13 @@ function Focus({ user, open, create }: any) {
 export function Save({ text, name }: { text: string; name: string }) {
   return (
     <a
+      className="exportLink"
+      aria-label="Export Markdown"
+      title="Export Markdown"
       download={name + ".md"}
       href={"data:text/markdown;charset=utf-8," + encodeURIComponent(text)}
     >
-      Export Markdown
+      <Download aria-hidden="true" /> <span>Export Markdown</span>
     </a>
   );
 }
@@ -760,7 +764,7 @@ export function md(text: string) {
     </Suspense>
   );
 }
-import { place } from "./display";
+import { place, passageGroups } from "./display";
 export { place };
 function Viewer({ v, close }: any) {
   let url = base + "/files/" + v.sid,
@@ -978,26 +982,51 @@ function Room({ w, user, refresh, tool, edit, modal }: any) {
     await api("/items/" + id, d, "PUT");
     reload();
   }
-  function citations(m: Row) {
+  function citations(m: Row, group = false) {
+    if (!m.refs?.length) return null;
+    const render = (i: number) => {
+      const r = m.refs[i];
+      return r.deleted ? (
+        <small key={i}>[{i + 1}] Source removed</small>
+      ) : (
+        <button
+          className="chip"
+          key={i}
+          onClick={() => {
+            V(r);
+            if (m.kind === "Answer") patch(m.id, { click: true });
+          }}
+        >
+          <span className="sourceNumber">{i + 1}</span>
+          <span>
+            {r.name} · {place(r.loc)}
+          </span>
+        </button>
+      );
+    };
+    if (!group)
+      return (
+        <div className="wrap">
+          {m.refs.map((_: Row, i: number) => render(i))}
+        </div>
+      );
+    const { primary, extra, cited } = passageGroups(
+      m.body || "",
+      m.refs.length,
+    );
     return (
-      <div className="wrap">
-        {m.refs?.map((r: Row, i: number) =>
-          r.deleted ? (
-            <small key={i}>[{i + 1}] Source removed</small>
-          ) : (
-            <button
-              className="chip"
-              key={r.id}
-              onClick={() => {
-                V(r);
-                if (m.kind === "Answer") patch(m.id, { click: true });
-              }}
-            >
-              {i + 1} · {r.name} · {place(r.loc)}
-            </button>
-          ),
+      <section className="references">
+        <small>{cited ? "Cited in this answer" : "Source passage"}</small>
+        <div className="wrap">{primary.map(render)}</div>
+        {extra.length > 0 && (
+          <details>
+            <summary>
+              {extra.length} more {extra.length === 1 ? "passage" : "passages"}
+            </summary>
+            <div className="wrap">{extra.map(render)}</div>
+          </details>
         )}
-      </div>
+      </section>
     );
   }
   let current = threads.find((t) => t.id === thread);
@@ -1175,6 +1204,8 @@ function Room({ w, user, refresh, tool, edit, modal }: any) {
             {current && (
               <>
                 <button
+                  className="threadName"
+                  title={"Rename conversation: " + current.title}
                   onClick={async () => {
                     let title = prompt("Rename", current.title);
                     if (title) {
@@ -1298,11 +1329,9 @@ function Room({ w, user, refresh, tool, edit, modal }: any) {
                           <small>Related passage · check the original</small>
                           <blockquote>{m.refs[0].text}</blockquote>
                         </>
-                      ) : (
-                        m.refs.length > 0 && <small>Retrieved passages</small>
-                      )}
-                      {citations(m)}
-                      <div className="wrap">
+                      ) : null}
+                      {citations(m, true)}
+                      <div className="wrap answerActions">
                         {[
                           [
                             Copy,
@@ -1352,6 +1381,7 @@ function Room({ w, user, refresh, tool, edit, modal }: any) {
               </div>
               <div className="compose">
                 <textarea
+                  aria-label="Message"
                   placeholder="Ask about your material…"
                   rows={Math.min(7, input.split("\n").length + 1)}
                   value={input}
@@ -1367,7 +1397,8 @@ function Room({ w, user, refresh, tool, edit, modal }: any) {
                   <small>
                     {general
                       ? "No source grounding"
-                      : selected.length + " sources"}
+                      : selected.length +
+                        (selected.length === 1 ? " source" : " sources")}
                   </small>
                   <label>
                     <input

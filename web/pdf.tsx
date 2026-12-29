@@ -13,6 +13,10 @@ export default function Pdf({
   const [page, P] = useState(initial),
     [total, T] = useState(0),
     [status, S] = useState("Loading page…");
+  function navigate(next: number) {
+    S("Loading page…");
+    P(next);
+  }
   useEffect(() => {
     let active = true;
     S("Loading page…");
@@ -51,19 +55,20 @@ export default function Pdf({
   return (
     <>
       <div className="row">
-        <button disabled={page === 1} onClick={() => P(page - 1)}>
+        <button disabled={page === 1} onClick={() => navigate(page - 1)}>
           Previous
         </button>
         <b>
           Page {page} of {total || "…"}
         </b>
-        <button disabled={page >= total} onClick={() => P(page + 1)}>
+        <button disabled={page >= total} onClick={() => navigate(page + 1)}>
           Next
         </button>
       </div>
       {status && <p role="status">{status}</p>}
       <div style={{ maxHeight: "53vh", overflow: "auto" }}>
         <canvas
+          key={url + ":" + page}
           hidden={!!status}
           style={{ width: "100%" }}
           ref={canvas}

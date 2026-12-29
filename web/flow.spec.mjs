@@ -47,13 +47,19 @@ test("private learning journey", async ({ page: p }) => {
     timeout: 90000,
   });
   await p.getByRole("checkbox", { name: /demo.mp4/ }).uncheck();
-  await expect(p.getByText("1 sources", { exact: true })).toBeVisible();
+  await expect(p.getByText("1 source", { exact: true })).toBeVisible();
   await p.getByRole("checkbox", { name: /demo.mp4/ }).check();
   await shot("dark");
   await p.getByLabel("Theme").selectOption("light");
   await p.locator("textarea").fill("What is deadlock?");
   await p.locator("textarea").press("Enter");
   await p.locator(".chip").first().waitFor({ timeout: 50000 });
+  const more = p.locator(".references summary").first();
+  if (await more.count()) {
+    await expect(p.locator(".references details[open]")).toHaveCount(0);
+    await more.click();
+    await expect(p.locator(".references details .chip").first()).toBeVisible();
+  }
   await p.locator(".chip").filter({ hasText: "Page 2" }).first().click();
   await expect(p.getByText("Page 2 of 2")).toBeVisible();
   await expect(p.locator('canvas[aria-label="PDF page 2"]')).toBeVisible();
@@ -69,7 +75,9 @@ test("private learning journey", async ({ page: p }) => {
   await shot("citation");
   await click("Previous");
   await expect(p.locator('canvas[aria-label="PDF page 1"]')).toBeVisible();
-  expect(await ink()).not.toBe(second);
+  const first = await ink();
+  expect(first).toBeGreaterThan(100);
+  expect(first).not.toBe(second);
   await p.keyboard.press("Escape");
   await p.locator(".chip").filter({ hasText: "demo.mp4" }).first().click();
   await expect
@@ -91,6 +99,18 @@ test("private learning journey", async ({ page: p }) => {
   await p.reload();
   await p.locator(".chip").first().waitFor();
   await shot("phone");
+  for (const width of [320, 390, 768, 920, 1280]) {
+    await p.setViewportSize({ width, height: 844 });
+    for (const selector of ["html", ".chat header", ".reading", ".compose"]) {
+      expect(
+        await p
+          .locator(selector)
+          .evaluate((el) => el.scrollWidth - el.clientWidth),
+        selector + " at " + width,
+      ).toBeLessThanOrEqual(1);
+    }
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
   await p.getByTitle("Study tools", { exact: true }).click();
   await click("Study notes");
   await p.setViewportSize({ width: 1280, height: 820 });

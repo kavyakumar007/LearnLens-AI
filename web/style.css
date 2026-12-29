@@ -11,10 +11,9 @@ html {
   --accent: #5145d9;
   --fill: #5145d9;
   font:
-    14px "Inter Variable",
+    100% "Inter Variable",
     sans-serif;
-  line-height: 1.55;
-  letter-spacing: -0.015em;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
   scroll-behavior: smooth;
@@ -46,7 +45,7 @@ p {
 }
 h1,
 h2 {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.034em;
   line-height: 1.2;
 }
 p {
@@ -54,7 +53,7 @@ p {
 }
 small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.84375rem;
 }
 a {
   color: var(--accent);
@@ -146,7 +145,7 @@ nav,
   flex-direction: column;
 }
 .stack {
-  gap: 16px;
+  gap: 20px;
 }
 .center {
   min-height: 100dvh;
@@ -168,7 +167,7 @@ header,
 }
 .wrap {
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 9px;
 }
 .grow,
 main,
@@ -178,7 +177,7 @@ main,
   flex: 1;
   min-width: 0;
 }
-input:not([type="checkbox"]),
+input:not([type="checkbox"], [type="radio"]),
 select,
 textarea {
   display: block;
@@ -187,6 +186,7 @@ textarea {
   border: 1px solid var(--line);
   padding: 11px;
   border-radius: 10px;
+  font-size: 1rem;
   color: inherit;
   background: var(--paper);
   width: 100%;
@@ -198,8 +198,7 @@ input[type="checkbox"] {
   accent-color: var(--fill);
 }
 label {
-  font-size: 13px;
-  text-transform: capitalize;
+  font-size: 0.9rem;
 }
 textarea {
   resize: vertical;
@@ -256,7 +255,7 @@ aside {
   overflow: auto;
 }
 nav {
-  gap: 6px;
+  gap: 9px;
   border-right: 1px solid var(--line);
 }
 nav small,
@@ -290,7 +289,7 @@ header strong {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-  gap: 18px;
+  gap: 24px;
   margin: 12px 0 24px;
 }
 .title {
@@ -324,7 +323,7 @@ aside:first-child {
   margin: auto;
 }
 .reading article {
-  line-height: 1.8;
+  line-height: 1.75;
 }
 .reading p,
 .reading h4 {
@@ -340,7 +339,7 @@ aside:first-child {
   color: var(--ink);
 }
 .chip {
-  font-size: 12px;
+  font-size: 0.84375rem;
   padding: 6px 9px;
 }
 .compose {
@@ -597,11 +596,11 @@ progress {
 }
 .sample {
   display: grid;
-  grid-template-columns: 25% 1fr 23%;
+  grid-template-columns: minmax(238px, 24%) 1fr minmax(205px, 22%);
   min-height: 380px;
 }
 .sample section {
-  padding: 22px;
+  padding: clamp(18px, 2vw, 30px);
   min-width: 0;
 }
 .sample section:nth-child(2) {
@@ -630,7 +629,7 @@ progress {
 }
 .below {
   padding: 66px 0;
-  gap: 18px;
+  gap: 24px;
 }
 .below h2,
 .hero h2 {
@@ -641,7 +640,10 @@ progress {
   font-size: 16px;
 }
 .below article {
-  padding: 16px 24px 12px 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
 }
 .below h3 {
   margin: 12px 0;
@@ -688,13 +690,13 @@ progress {
   }
   .top .brand {
     font-size: 17px;
-    gap: 6px;
+    gap: 9px;
   }
   .top .row {
     gap: 0;
   }
   .preview header {
-    font-size: 12px;
+    font-size: 0.84375rem;
   }
   .preview header svg {
     display: none;

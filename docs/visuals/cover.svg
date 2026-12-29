@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" font-family="Arial, sans-serif" role="img"><title>LearnLens AI · Course materials, cited answers and recall practice</title>
+<defs><linearGradient id="night"><stop stop-color="#181836"/><stop offset="1" stop-color="#39328b"/></linearGradient></defs>
+<rect x="0" y="0" width="1080" height="330" rx="26" fill="url(#night)"/>
+<rect x="58" y="55" width="32" height="5" rx="2" fill="#89f9cf"/>
+<text x="105" y="64" fill="#b5ffe2" font-size="18" font-weight="700" text-anchor="start">AI STUDY WORKSPACE</text>
+<text x="53" y="156" fill="#ffffff" font-size="82" font-weight="700" text-anchor="start">LearnLens</text>
+<text x="482" y="156" fill="#a99fff" font-size="82" font-weight="700" text-anchor="start">AI</text>
+<text x="58" y="222" fill="#ffffff" font-size="31" font-weight="500" text-anchor="start">Ask about a lecture. Check the source.</text>
+<text x="58" y="267" fill="#b5ffe2" font-size="31" font-weight="500" text-anchor="start">Practice what you found.</text>
+<g transform="translate(657 1) scale(.70)" fill="none">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#8d9adc" opacity=".26"/></pattern>
+<filter id="soft" x="-40%" y="-40%" width="200%" height="200%"><feDropShadow dx="2" dy="12" stdDeviation="13" flood-color="#20204f" flood-opacity=".16"/></filter>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5962ff"/><stop offset="1" stop-color="#3023b6"/></linearGradient>
+<path id="star" d="M0 -28Q3 -3 25 0Q3 3 0 28Q-3 3 -25 0Q-3 -3 0 -28Z"/>
+</defs>
+<rect x="46" y="28" width="486" height="412" rx="90" fill="url(#grid)"/>
+<circle cx="290" cy="234" r="188" fill="#d9dcff"/>
+<g stroke="#292648" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M69 276Q4 325 51 352Q199 430 474 214Q596 106 483 105" stroke="#7272e6" stroke-dasharray="5 10"/>
+<g transform="rotate(10 308 221)" filter="url(#soft)">
+<rect x="173" y="65" width="257" height="329" rx="21" fill="#1d1a59"/>
+<rect x="174" y="60" width="255" height="323" rx="20" fill="white"/>
+<path d="M203 371H418M203 378H408" stroke="#969bcb" stroke-width="2"/>
+<rect x="172" y="46" width="260" height="321" rx="19" fill="url(#blue)"/>
+<path d="M190 62v289" stroke="#a6adff"/>
+<path d="M210 55v303" stroke="#171266" opacity=".45"/>
+<rect x="419" y="104" width="35" height="47" rx="6" fill="#fcbb6f"/>
+<rect x="419" y="167" width="35" height="47" rx="6" fill="#9ceace"/>
+</g>
+<g transform="rotate(-9 273 215)" filter="url(#soft)">
+<rect x="142" y="82" width="249" height="300" rx="16" fill="#b7bbf5"/>
+<rect x="139" y="75" width="249" height="300" rx="16" fill="#fffef7"/>
+<path stroke="#c6ccec" stroke-width="1.6" d="M140 147H386M140 175H386M140 203H386M140 231H386M140 259H386M140 287H386M140 315H386M140 343H386"/>
+<path d="M176 76V374" stroke="#ffa28c" stroke-width="2"/>
+<path d="M158 100h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23m0 29h-23a6 6 0 1 0 0 12h23" fill="#b7b4fc"/>
+<path d="M196 126h103" stroke="#cdf77c" stroke-width="22"/>
+<path stroke-width="5" d="M196 124h96M200 167h63m16 0h53m-134 28h119m-119 28h57m-57 28h94m-94 28h118m-118 28h50"/>
+<path d="M204 338q14-19 25-1t25-3" stroke="#4e4cff"/>
+</g>
+<g transform="rotate(12 383 282)" filter="url(#soft)">
+<path d="M409 308l74 71q11 17-7 29q-12 7-21-4l-72-73" fill="#25234c"/>
+<path d="M423 331l44 43" stroke="#a7a3ff" stroke-width="5"/>
+<circle cx="349" cy="259" r="89" fill="#8175ff"/>
+<circle cx="345" cy="254" r="88" fill="#5345e8"/>
+<circle cx="345" cy="254" r="73" fill="#beffde"/>
+<path d="M287 260a59 59 0 0 1 42-62" stroke="white" stroke-width="7"/>
+<path d="M326 256q22 30 43-2" stroke-width="5"/>
+<g fill="#282442"><ellipse cx="322" cy="235" rx="4" ry="10"/><ellipse cx="364" cy="235" rx="4" ry="10"/></g>
+<path d="M306 256h8m66-2h8" stroke="#ff9788" stroke-width="7"/>
+</g>
+<g transform="rotate(-12 95 310)"><rect x="41" y="270" width="109" height="79" rx="16" fill="#2a2453"/><rect x="38" y="265" width="109" height="79" rx="16" fill="#ff987f"/><path d="M84 286l30 18-30 18z" fill="white"/></g>
+<use href="#star" x="470" y="83" fill="#fff66c"/><use href="#star" x="93" y="189" fill="#a1f9d6"/>
+<use href="#star" transform="translate(222 411) scale(.68)" fill="#ffb174"/>
+<path d="M477 238l31-12m-27 32 38 3m-46 17 20 12M79 81l22 13m-1-41 17 25M127 42l5 22" stroke-width="5"/>
+<circle cx="489" cy="174" r="7" fill="#af9fff"/><circle cx="108" cy="395" r="8" fill="#ffe668"/>
+</g></g>
+</svg>

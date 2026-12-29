@@ -1,32 +1,34 @@
-# LearnLens AI
+![LearnLens AI · Ask about a lecture, check the source and practice what you found](docs/visuals/cover.svg)
 
-**Find the explanation in your own course material. Check the page or lecture timestamp. Turn it into a revision session.**
+[Interactive sample](https://learnlens-ai-kappa.vercel.app/demo) · [Product case study](docs/CASE_STUDY.md) · [25-case report](evaluation/EXPANDED.md) · [Run locally](docs/SETUP.md)
 
-[Try the interactive sample](https://learnlens-ai-kappa.vercel.app/demo) · [Product case study](docs/CASE_STUDY.md) · [Evaluation data](evaluation/) · [Run locally](docs/SETUP.md)
+LearnLens turns course files into a study workspace. Ask a question, jump to the page or lecture timestamp behind the answer, then practice with a quiz or flashcards.
 
-The public sample uses fictional material and fixed interactions. The full application runs locally with a worker and language models. This is a portfolio MVP evaluated with synthetic accounts. A student usability study is still pending.
+The online sample uses fictional material and fixed interactions. Run the app locally to use your own files and models.
+
+## From a question to its source
 
 ![LearnLens workspace with source selection, cited chat and study tools](docs/screenshots/workspace.png)
 
-## One study session
+In this example, a student asks about deadlock. The answer cites page two of the PDF. Four other passages stay folded away until the student wants to compare them.
 
-Imagine revising operating systems before an exam. Your notes define deadlock, but you remember a different explanation from the lecture.
-
-1. Create a subject workspace and add both files. Select which sources to search.
-2. Ask a question and follow the citation back to the PDF or recording. If the answer fails the evidence check, LearnLens may show a labeled passage for you to inspect.
-3. Practice with a quiz, review flashcards and schedule topics against the exam date. Compare syllabus coverage with past papers to decide where to spend time.
+[Explore the phone layout](docs/screenshots/phone.png) · [View dark mode](docs/screenshots/dark.png) · [See the dashboard](docs/screenshots/dashboard.png)
 
 | Check the source | Plan revision |
 |---|---|
 | ![PDF citation](docs/screenshots/citation.png) | ![Revision planner](docs/screenshots/planner.png) |
 
-## 25 simulated students · latest run
+## How well did it work?
 
-**20/25** direct answers passed the content and citation checks. **1/25** showed a correctly located excerpt. **4/25** missed evidence present in the PDF. Median response time was **14.92 seconds** with 25 question tasks starting together.
+[![25 simulated journeys. 20 direct hits, one correct excerpt and four misses. Median response time 14.92 seconds, maximum 25.12 seconds.](docs/visuals/outcomes.svg)](evaluation/EXPANDED.md)
 
-All 25 files processed, all 25 deliberately incorrect quiz submissions scored zero and all 100 selected access attempts were denied. These are local software checks. No human participants took part.
+The local test used **25 simulated accounts** with distinct files and questions. The questions started together. No human participants took part.
 
-[See all 25 tasks and failure cases](evaluation/EXPANDED.md) · [Raw results](evaluation/expanded.json)
+- **20 answers** included the required content and cited the right page. One more case surfaced a relevant passage without claiming an answer.
+- **Four questions** about median, mean, density and diffusion went unanswered despite evidence in the source.
+- All 25 files processed. All 25 deliberately wrong quiz submissions scored zero. The API denied all 100 selected unauthorized requests.
+
+[Explore all 25 tasks](evaluation/EXPANDED.md) · [Inspect the raw data](evaluation/expanded.json) · [Review scoring rules](evaluation/README.md)
 
 ## What the experiment changed
 

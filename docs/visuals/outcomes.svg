@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="618" viewBox="0 0 1080 618" font-family="Arial, sans-serif" role="img"><title>Answer outcomes and local response times for 25 simulated accounts</title>
+<rect x="0" y="0" width="1080" height="618" rx="26" fill="#f3f3fd"/>
+<text x="40" y="55" fill="#191939" font-size="36" font-weight="700" text-anchor="start">25 simulated student journeys</text>
+<text x="40" y="90" fill="#545876" font-size="21" font-weight="500" text-anchor="start">One question per account  /  Local models  /  Concurrent start</text>
+<rect x="32" y="122" width="456" height="450" rx="20" fill="white"/>
+<rect x="504" y="122" width="544" height="450" rx="20" fill="white"/>
+<text x="60" y="171" fill="#191939" font-size="26" font-weight="700" text-anchor="start">Answer checks</text>
+<text x="532" y="171" fill="#191939" font-size="26" font-weight="700" text-anchor="start">Time to answer</text>
+<text x="532" y="222" fill="#564ce1" font-size="38" font-weight="700" text-anchor="start">14.92 s</text>
+<text x="720" y="220" fill="#545876" font-size="21" font-weight="500" text-anchor="start">median</text>
+<text x="532" y="256" fill="#545876" font-size="20" font-weight="500" text-anchor="start">Slowest response   25.12 s</text>
+<rect x="60" y="210" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="80" y="237" fill="white" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<rect x="107" y="210" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="127" y="237" fill="white" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<rect x="154" y="210" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="174" y="237" fill="white" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<rect x="201" y="210" width="40" height="40" rx="11" fill="#bf443a"/>
+<text x="221" y="237" fill="white" font-size="18" font-weight="700" text-anchor="middle">4</text>
+<rect x="248" y="210" width="40" height="40" rx="11" fill="#007863"/>
+<text x="268" y="237" fill="white" font-size="18" font-weight="700" text-anchor="middle">5</text>
+<rect x="60" y="257" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="80" y="284" fill="white" font-size="18" font-weight="700" text-anchor="middle">6</text>
+<rect x="107" y="257" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="127" y="284" fill="white" font-size="18" font-weight="700" text-anchor="middle">7</text>
+<rect x="154" y="257" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="174" y="284" fill="white" font-size="18" font-weight="700" text-anchor="middle">8</text>
+<rect x="201" y="257" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="221" y="284" fill="white" font-size="18" font-weight="700" text-anchor="middle">9</text>
+<rect x="248" y="257" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="268" y="284" fill="white" font-size="18" font-weight="700" text-anchor="middle">10</text>
+<rect x="60" y="304" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="80" y="331" fill="white" font-size="18" font-weight="700" text-anchor="middle">11</text>
+<rect x="107" y="304" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="127" y="331" fill="white" font-size="18" font-weight="700" text-anchor="middle">12</text>
+<rect x="154" y="304" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="174" y="331" fill="white" font-size="18" font-weight="700" text-anchor="middle">13</text>
+<rect x="201" y="304" width="40" height="40" rx="11" fill="#bf443a"/>
+<text x="221" y="331" fill="white" font-size="18" font-weight="700" text-anchor="middle">14</text>
+<rect x="248" y="304" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="268" y="331" fill="white" font-size="18" font-weight="700" text-anchor="middle">15</text>
+<rect x="60" y="351" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="80" y="378" fill="white" font-size="18" font-weight="700" text-anchor="middle">16</text>
+<rect x="107" y="351" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="127" y="378" fill="white" font-size="18" font-weight="700" text-anchor="middle">17</text>
+<rect x="154" y="351" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="174" y="378" fill="white" font-size="18" font-weight="700" text-anchor="middle">18</text>
+<rect x="201" y="351" width="40" height="40" rx="11" fill="#bf443a"/>
+<text x="221" y="378" fill="white" font-size="18" font-weight="700" text-anchor="middle">19</text>
+<rect x="248" y="351" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="268" y="378" fill="white" font-size="18" font-weight="700" text-anchor="middle">20</text>
+<rect x="60" y="398" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="80" y="425" fill="white" font-size="18" font-weight="700" text-anchor="middle">21</text>
+<rect x="107" y="398" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="127" y="425" fill="white" font-size="18" font-weight="700" text-anchor="middle">22</text>
+<rect x="154" y="398" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="174" y="425" fill="white" font-size="18" font-weight="700" text-anchor="middle">23</text>
+<rect x="201" y="398" width="40" height="40" rx="11" fill="#564ce1"/>
+<text x="221" y="425" fill="white" font-size="18" font-weight="700" text-anchor="middle">24</text>
+<rect x="248" y="398" width="40" height="40" rx="11" fill="#bf443a"/>
+<text x="268" y="425" fill="white" font-size="18" font-weight="700" text-anchor="middle">25</text>
+<text x="315" y="235" fill="#564ce1" font-size="27" font-weight="700" text-anchor="start">20 / 25</text>
+<text x="315" y="263" fill="#545876" font-size="19" font-weight="500" text-anchor="start">Direct hits</text>
+<text x="315" y="312" fill="#007863" font-size="27" font-weight="700" text-anchor="start">1 / 25</text>
+<text x="315" y="340" fill="#545876" font-size="19" font-weight="500" text-anchor="start">Excerpt</text>
+<text x="315" y="389" fill="#bf443a" font-size="27" font-weight="700" text-anchor="start">4 / 25</text>
+<text x="315" y="417" fill="#545876" font-size="19" font-weight="500" text-anchor="start">Misses</text>
+<text x="60" y="496" fill="#545876" font-size="20" font-weight="500" text-anchor="start">Each tile is a case ID.</text>
+<text x="60" y="531" fill="#545876" font-size="20" font-weight="500" text-anchor="start">Colors match the timing chart.</text>
+<rect x="588" y="486.0" width="432" height="1" rx="0" fill="#d9daed"/>
+<text x="572" y="492.0" fill="#545876" font-size="16" font-weight="500" text-anchor="end">0s</text>
+<rect x="588" y="420.0" width="432" height="1" rx="0" fill="#d9daed"/>
+<text x="572" y="426.0" fill="#545876" font-size="16" font-weight="500" text-anchor="end">10s</text>
+<rect x="588" y="354.0" width="432" height="1" rx="0" fill="#d9daed"/>
+<text x="572" y="360.0" fill="#545876" font-size="16" font-weight="500" text-anchor="end">20s</text>
+<rect x="588" y="288.0" width="432" height="1" rx="0" fill="#d9daed"/>
+<text x="572" y="294.0" fill="#545876" font-size="16" font-weight="500" text-anchor="end">30s</text>
+<rect x="593" y="450.82" width="12" height="35.18" rx="5" fill="#bf443a"/>
+<rect x="610" y="443.43" width="12" height="42.57" rx="5" fill="#564ce1"/>
+<rect x="627" y="440.33" width="12" height="45.67" rx="5" fill="#564ce1"/>
+<rect x="644" y="436.1" width="12" height="49.9" rx="5" fill="#564ce1"/>
+<rect x="661" y="429.57" width="12" height="56.43" rx="5" fill="#564ce1"/>
+<rect x="678" y="425.68" width="12" height="60.32" rx="5" fill="#564ce1"/>
+<rect x="695" y="420.92" width="12" height="65.08" rx="5" fill="#564ce1"/>
+<rect x="712" y="415.97" width="12" height="70.03" rx="5" fill="#564ce1"/>
+<rect x="729" y="409.77" width="12" height="76.23" rx="5" fill="#564ce1"/>
+<rect x="746" y="407.33" width="12" height="78.67" rx="5" fill="#564ce1"/>
+<rect x="763" y="401.32" width="12" height="84.68" rx="5" fill="#564ce1"/>
+<rect x="780" y="395.84" width="12" height="90.16" rx="5" fill="#564ce1"/>
+<rect x="797" y="387.53" width="12" height="98.47" rx="5" fill="#564ce1"/>
+<rect x="814" y="384.03" width="12" height="101.97" rx="5" fill="#bf443a"/>
+<rect x="831" y="375.45" width="12" height="110.55" rx="5" fill="#564ce1"/>
+<rect x="848" y="371.09" width="12" height="114.91" rx="5" fill="#564ce1"/>
+<rect x="865" y="362.58" width="12" height="123.42" rx="5" fill="#564ce1"/>
+<rect x="882" y="354.53" width="12" height="131.47" rx="5" fill="#007863"/>
+<rect x="899" y="349.64" width="12" height="136.36" rx="5" fill="#564ce1"/>
+<rect x="916" y="342.25" width="12" height="143.75" rx="5" fill="#564ce1"/>
+<rect x="933" y="338.82" width="12" height="147.18" rx="5" fill="#564ce1"/>
+<rect x="950" y="330.77" width="12" height="155.23" rx="5" fill="#bf443a"/>
+<rect x="967" y="329.78" width="12" height="156.22" rx="5" fill="#564ce1"/>
+<rect x="984" y="329.58" width="12" height="156.42" rx="5" fill="#564ce1"/>
+<rect x="1001" y="320.21" width="12" height="165.79" rx="5" fill="#bf443a"/>
+<text x="590" y="531" fill="#545876" font-size="18" font-weight="500" text-anchor="start">Fastest</text>
+<text x="1018" y="531" fill="#545876" font-size="18" font-weight="500" text-anchor="end">Slowest</text>
+<text x="40" y="602" fill="#545876" font-size="18" font-weight="500" text-anchor="start">Direct hit = required answer fragments and citations to the correct file and page.</text>
+</svg>
